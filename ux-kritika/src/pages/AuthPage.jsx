@@ -26,6 +26,12 @@ function AuthPage() {
   function updateField(event) {
     const { name, value } = event.target
     setForm((current) => ({ ...current, [name]: value }))
+    setErrors((current) => {
+      const nextErrors = { ...current }
+      delete nextErrors[name]
+      delete nextErrors.form
+      return nextErrors
+    })
   }
 
   function changeMode(nextMode) {
@@ -123,11 +129,7 @@ function AuthPage() {
 
         if (error) {
           const errorMessage = getAuthErrorMessage(error)
-          if (errorMessage.startsWith('Pogrešan imejl')) {
-            setErrors({ password: errorMessage })
-          } else {
-            setErrors({ form: errorMessage })
-          }
+          setErrors({ form: errorMessage })
           return
         }
 

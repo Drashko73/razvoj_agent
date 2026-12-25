@@ -10,6 +10,16 @@
   --color-input-border: #8585a0;
   --color-error: #b42318;
   --color-on-primary: #ffffff;
+  --severity-0-background: #e2e8f0;
+  --severity-0-text: #475569;
+  --severity-1-background: #dbeafe;
+  --severity-1-text: #1e40af;
+  --severity-2-background: #fef9c3;
+  --severity-2-text: #854d0e;
+  --severity-3-background: #ffedd5;
+  --severity-3-text: #9a3412;
+  --severity-4-background: #fee2e2;
+  --severity-4-text: #991b1b;
   --font-family: 'Inter', sans-serif;
   --font-size-body: 16px;
   --font-size-caption: 14px;
