@@ -2,6 +2,8 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import AppHeader from './components/AppHeader.jsx'
 import { useAuth } from './context/useAuth.js'
 import AuthPage from './pages/AuthPage.jsx'
+import NewPrototypePage from './pages/NewPrototypePage.jsx'
+import PrototypeListPage from './pages/PrototypeListPage.jsx'
 import './App.css'
 
 function RequireAuth({ children }) {
@@ -27,14 +29,14 @@ function App() {
     <div className="app-shell">
       <AppHeader />
       <Routes>
-        <Route path="/" element={<PageTitle>Prototipi</PageTitle>} />
+        <Route path="/" element={<PrototypeListPage />} />
         <Route path="/prijava" element={<AuthPage />} />
         <Route path="/prototip/:id" element={<PageTitle>Prototip</PageTitle>} />
         <Route
           path="/novi"
           element={
             <RequireAuth>
-              <PageTitle>Novi prototip</PageTitle>
+              <NewPrototypePage />
             </RequireAuth>
           }
         />

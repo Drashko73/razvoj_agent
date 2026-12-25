@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../context/useAuth.js'
 import { getAuthErrorMessage } from '../lib/authError.js'
 import { supabase } from '../lib/supabase.js'
+import chatIcon from '../assets/chat.svg'
 
 function AppHeader() {
   const { sessionError, user } = useAuth()
@@ -25,7 +26,10 @@ function AppHeader() {
   return (
     <header className="app-header">
       <Link className="header-brand" to="/" aria-label="UX kritika — lista prototipova">
-        UX kritika
+        <span className="header-brand-icon" aria-hidden="true">
+          <img src={chatIcon} alt="" />
+        </span>
+        <span>UX kritika</span>
       </Link>
       <nav className="header-actions" aria-label="Korisnički nalog">
         {user ? (
